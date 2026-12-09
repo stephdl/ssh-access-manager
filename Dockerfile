@@ -32,7 +32,7 @@ LABEL org.opencontainers.image.title="ssh-access-manager" \
       org.opencontainers.image.licenses="GPL-3.0-or-later" \
       org.opencontainers.image.vendor="Stéphane de Labrusse"
 
-RUN apk update && apk add --no-cache \
+RUN apk update && apk upgrade --no-cache && apk add --no-cache \
     postgresql18 \
     postgresql18-client \
     python3 \
@@ -49,7 +49,7 @@ RUN apk update && apk add --no-cache \
     pip install --no-cache-dir \
         flask \
         click \
-        paramiko \
+        "paramiko>=5.1.0" \
         psycopg2-binary \
         pyyaml \
         waitress \
