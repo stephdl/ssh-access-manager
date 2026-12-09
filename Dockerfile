@@ -49,7 +49,7 @@ RUN apk update && apk add --no-cache \
     pip install --no-cache-dir \
         flask \
         click \
-        paramiko \
+        "paramiko>=5.1.0" \
         psycopg2-binary \
         pyyaml \
         waitress \
