@@ -25,18 +25,15 @@ function createMockRouter() {
   })
 }
 
-function mockAuth() {
-  vi.mock('../src/composables/useAuth.js', () => ({
-    useAuth: () => ({
-      admin: { value: { username: 'admin', role: 'sysadmin' } },
-      logout: vi.fn(),
-    }),
-    apiFetch: async (url, options = {}) => global.fetch(url, options),
-  }))
-}
+vi.mock('../src/composables/useAuth.js', () => ({
+  useAuth: () => ({
+    admin: { value: { username: 'admin', role: 'sysadmin' } },
+    logout: vi.fn(),
+  }),
+  apiFetch: async (url, options = {}) => global.fetch(url, options),
+}))
 
 beforeEach(() => {
-  mockAuth()
   vi.stubGlobal(
     'fetch',
     vi.fn((url) => {
