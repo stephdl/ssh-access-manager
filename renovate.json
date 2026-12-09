@@ -25,6 +25,12 @@
     {
       "matchManagers": ["dockerfile"],
       "groupName": "Docker base images"
+    },
+    {
+      "description": "The image ships postgresql18 from Alpine: CI must test the same major",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["postgres"],
+      "allowedVersions": "<19"
     }
   ],
   "pip_requirements": {
